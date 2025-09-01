@@ -1,0 +1,2 @@
+### Get logs (optionally filter by keyword)
+GET http://localhost:3002/logs?keyword=keyword
