@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+    <title>Logger</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <header>
+        
+    </header>
+
+    <body>
+        <h1>Log Viewer</h1>
+        <input type="text" id="keywordInput" placeholder="Enter keyword to filter logs">
+        <button id="fetchLogsButton">Fetch Logs</button>
+        <pre id="logOutput"></pre>
+
+        <script>
+            document.getElementById('fetchLogsButton').addEventListener('click', async () => {
+                const keyword = document.getElementById('keywordInput').value;
+                const response = await fetch(`/logs?keyword=${encodeURIComponent(keyword)}`);
+                const logs = await response.json();
+                logs.forEach(log => {
+                    document.getElementById('logOutput').textContent = JSON.stringify(log, 2, 2);
+                });
+            });
+        </script>
+    </body>
+
+</body>
+</html>
