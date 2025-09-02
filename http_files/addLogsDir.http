@@ -1,0 +1,8 @@
+POST http://localhost:3002/addLogsDir
+Content-Type: application/json
+
+{
+  "dirpath": "/home/ajvn/Desktop/logstest"
+}
+
+## Change dirpath value to test with other directories

@@ -1,4 +1,4 @@
-import { getLogsWithKeyword } from "./fileSystemFunctions.js";
+import { getLogsWithKeyword, addLogsDir } from "./fileSystemFunctions.js";
 import express from "express"
 import path from "path";
 
@@ -9,7 +9,11 @@ app.use(express.static(path.join(process.cwd(), 'public')));
 
 // /logs?keyword=failed
 app.get("/logs", async (req, res) => {
-    res.json(getLogsWithKeyword(req.query.keyword || "")).end();
+  res.json(getLogsWithKeyword(req.query.keyword || "")).end();
+});
+
+app.post("/addLogsDir", express.json(), (req, res) => {
+  res.json(addLogsDir(req.body.dirpath)).end();
 });
 
 app.listen(PORT, () => {
