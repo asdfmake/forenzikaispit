@@ -1,5 +1,31 @@
-*{
+* {
     margin: 0%;
     padding: 0%;
     font-family: Arial, Helvetica, sans-serif;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+th {
+    background: #444;
+    color: #fff;
+    padding: 8px;
+    text-align: left;
+    font-size: 1.1em;
+}
+
+td {
+    border: 1px solid #ccc;
+    padding: 6px;
+    font-family: monospace;
+}
+
+.file-header {
+    background: #666;
+    color: #fff;
+    text-align: center;
 }
