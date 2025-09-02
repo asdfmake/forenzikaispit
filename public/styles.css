@@ -4,6 +4,10 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
+body{
+    padding: 20px 20px;
+}
+
 table {
     border-collapse: collapse;
     width: 100%;
@@ -25,7 +29,12 @@ td {
 }
 
 .file-header {
+    border: 1px solid #ccc;
     background: #666;
     color: #fff;
     text-align: center;
+}
+
+.logs-controls{
+    margin: 20px 0px;
 }
