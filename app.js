@@ -1,4 +1,4 @@
-import { getLogsWithKeyword, addLogsDir } from "./fileSystemFunctions.js";
+import { getLogsWithKeyword, editLogsDir, getDirs } from "./fileSystemFunctions.js";
 import express from "express"
 import path from "path";
 
@@ -13,7 +13,15 @@ app.get("/logs", async (req, res) => {
 });
 
 app.post("/addLogsDir", express.json(), (req, res) => {
-  res.json(addLogsDir(req.body.dirpath)).end();
+  res.json(editLogsDir("add", req.body.dirPath)).end();
+});
+
+app.post("/removeLogsDir", express.json(), (req, res) => {
+  res.json(editLogsDir("remove", req.body.dirPath)).end();
+});
+
+app.get("/getDirs", (req, res) => {
+  res.json(getDirs()).end();
 });
 
 app.listen(PORT, () => {

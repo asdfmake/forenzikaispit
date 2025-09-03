@@ -15,6 +15,14 @@
     <div class="logs-controls">
         <input type="text" id="keywordInput" placeholder="Enter keyword to filter logs">
         <button id="fetchLogsButton">Fetch Logs</button>
+        <br>
+        <!-- select existing directories -->
+        <div id="foldersCheckboxes"></div>
+        <button id="getSelectedFoldersButton">Get Selected Folders</button>
+        <!-- add directory -->
+        <input type="text" id="newFolderInput" placeholder="Add new folder path">
+        <button id="addFolderButton">Add Folder</button>
+        <button id="removeFolderButton">Remove Selected Folders</button>
     </div>
     
     <pre id="logOutput"></pre>
