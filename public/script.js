@@ -1,8 +1,10 @@
+// Fetch and display logs based on keyword
 document.getElementById('fetchLogsButton').addEventListener('click', async () => {
     const keyword = document.getElementById('keywordInput').value;
     const response = await fetch(`/logs?keyword=${encodeURIComponent(keyword)}`);
     const logs = await response.json();
     const container = document.getElementById('logOutput');
+    container.innerHTML = "";
 
     logs.forEach(logFile => {
         // Create table
@@ -30,4 +32,59 @@ document.getElementById('fetchLogsButton').addEventListener('click', async () =>
         container.appendChild(table);
     });
 
+});
+
+// Add checkboxes for available folders
+async function renderFoldersCheckboxes() {
+  let dirOptions = await fetch('/getDirs').then(res => res.json());
+  const container = document.getElementById("foldersCheckboxes");
+  container.innerHTML = "<label>Select folders:</label><br>";
+  dirOptions.forEach(folder => {
+    const id = `folder${folder}`;
+    container.innerHTML += `
+      <input type="checkbox" id="${id}" name="folders" value="${folder}">
+      <label for="${id}">${folder}</label><br>
+    `;
+  });
+}
+renderFoldersCheckboxes();
+
+document.getElementById('getSelectedFoldersButton').addEventListener('click', () => {
+  const selected = Array.from(document.querySelectorAll('input[name="folders"]:checked'))
+    .map(cb => cb.value);
+});
+
+document.getElementById('addFolderButton').addEventListener('click', async () => {
+  const newFolder = document.getElementById('newFolderInput').value;
+  if (newFolder) {
+    const response = await fetch('/addLogsDir', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dirPath: newFolder })
+    });
+    if (response.ok) {
+      document.getElementById('newFolderInput').value = '';
+      renderFoldersCheckboxes();
+    } else {
+    }
+  }
+});
+
+document.getElementById('removeFolderButton').addEventListener('click', async () => {
+  const selected = Array.from(document.querySelectorAll('input[name="folders"]:checked'))
+    .map(cb => cb.value);
+  if (selected.length > 0) {
+    for (const folder of selected) {
+      const response = await fetch('/removeLogsDir', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ dirPath: folder })
+      });
+      if (!response.ok) {
+        return;
+      }
+    }
+    renderFoldersCheckboxes();
+  } else {
+  }
 });
