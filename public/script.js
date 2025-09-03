@@ -4,6 +4,7 @@ document.getElementById('fetchLogsButton').addEventListener('click', async () =>
     const response = await fetch(`/logs?keyword=${encodeURIComponent(keyword)}`);
     const logs = await response.json();
     const container = document.getElementById('logOutput');
+    container.innerHTML = "";
 
     logs.forEach(logFile => {
         // Create table
