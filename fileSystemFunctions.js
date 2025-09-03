@@ -7,11 +7,14 @@ let LOGS_DIR = JSON.parse(
 editLogsDir("add", path.join(process.cwd(), "logs")); // ensure default logs folder is included
 
 export function editLogsDir(type, dirPath) {
-  if (type === "add") {
+  if (type === "add" && !LOGS_DIR.includes(dirPath)) {
     LOGS_DIR.push(dirPath);
   }
-  else if (type === "remove") {
+  else if (type === "remove" && LOGS_DIR.includes(dirPath)) {
     LOGS_DIR = LOGS_DIR.filter(dir => dir !== dirPath);
+  }
+  else {
+    return { error: "Invalid operation or directory already in desired state" };
   }
 
   try {

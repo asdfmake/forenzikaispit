@@ -62,11 +62,9 @@ document.getElementById('addFolderButton').addEventListener('click', async () =>
       body: JSON.stringify({ dirPath: newFolder })
     });
     if (response.ok) {
-      alert('Folder added successfully');
       document.getElementById('newFolderInput').value = '';
       renderFoldersCheckboxes();
     } else {
-      alert('Failed to add folder');
     }
   }
 });
@@ -82,13 +80,10 @@ document.getElementById('removeFolderButton').addEventListener('click', async ()
         body: JSON.stringify({ dirPath: folder })
       });
       if (!response.ok) {
-        alert(`Failed to remove folder: ${folder}`);
         return;
       }
     }
-    alert('Selected folders removed successfully');
     renderFoldersCheckboxes();
   } else {
-    alert('No folders selected for removal');
   }
 });
